@@ -428,21 +428,19 @@ body {
 /* ── GUEST LIST ───────────────────────── */
 .sec-guestlist { background: #000; padding: 6rem 2rem 7rem; text-align: center; border-top: 0.5px solid var(--w05); }
 .guestlist-grid {
-  max-width: 720px; margin: 2.5rem auto 0; display: flex;
-  justify-content: center; gap: 2.5rem; text-align: left;
+  max-width: 720px; margin: 2.5rem auto 0; text-align: left;
+  column-count: 3; -webkit-column-count: 3; column-gap: 2.5rem;
 }
-.guestlist-col { flex: 1; min-width: 0; }
 .guestlist-name {
   font-size: var(--text-body); letter-spacing: 0.03em; color: var(--w80);
   padding: 0.6rem 0; border-bottom: 0.5px solid var(--w08); line-height: 1.3;
+  break-inside: avoid; -webkit-column-break-inside: avoid;
 }
 @media (max-width: 700px) {
-  .guestlist-grid { flex-wrap: wrap; gap: 0 1.5rem; max-width: 460px; }
-  .guestlist-col { flex: 1 1 calc(50% - 0.75rem); }
+  .guestlist-grid { column-count: 2; -webkit-column-count: 2; column-gap: 1.5rem; max-width: 460px; }
 }
 @media (max-width: 400px) {
-  .guestlist-grid { flex-direction: column; gap: 0; max-width: 320px; }
-  .guestlist-col { flex: 1 1 100%; }
+  .guestlist-grid { column-count: 1; -webkit-column-count: 1; max-width: 320px; }
 }
 
 /* ── FOOTER ──────────────────────────── */
@@ -693,91 +691,83 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--silver); ou
   <span class="sec-accent">the</span>
   <h2 class="sec-title">Guest List</h2>
   <div class="guestlist-grid">
-    <div class="guestlist-col">
-      <p class="guestlist-name">Viraat Badhwar</p>
-      <p class="guestlist-name">Kevin Bass</p>
-      <p class="guestlist-name">Rajaie Batniji</p>
-      <p class="guestlist-name">Jeremy Belshaw</p>
-      <p class="guestlist-name">Nicki Belshaw</p>
-      <p class="guestlist-name">Fallon Boles</p>
-      <p class="guestlist-name">Hala Borno</p>
-      <p class="guestlist-name">Connor Brown</p>
-      <p class="guestlist-name">Jamie Coates</p>
-      <p class="guestlist-name">Alex Corry</p>
-      <p class="guestlist-name">Neil Dahlke</p>
-      <p class="guestlist-name">Christine Dawson</p>
-      <p class="guestlist-name">Conrad Dawson</p>
-      <p class="guestlist-name">Mitchell Dawson</p>
-      <p class="guestlist-name">David Deng</p>
-      <p class="guestlist-name">Gia Deng</p>
-      <p class="guestlist-name">Yana Deng</p>
-      <p class="guestlist-name">Zoe Deng</p>
-      <p class="guestlist-name">Peter Dolan</p>
-      <p class="guestlist-name">Cameron Easley</p>
-      <p class="guestlist-name">Jacques Esterhuizen</p>
-      <p class="guestlist-name">Ornella Esterhuizen</p>
-      <p class="guestlist-name">Jay Evans</p>
-      <p class="guestlist-name">Schaefer Felix</p>
-      <p class="guestlist-name">Lucie Fleming</p>
-      <p class="guestlist-name">Carlos Girod</p>
-      <p class="guestlist-name">Esteban Hannibal</p>
-    </div>
-    <div class="guestlist-col">
-      <p class="guestlist-name">Ryan Helmericks</p>
-      <p class="guestlist-name">Danuta Hinc-Powell</p>
-      <p class="guestlist-name">Jackie Huddle</p>
-      <p class="guestlist-name">Jonathan Hui</p>
-      <p class="guestlist-name">Patricia Hui</p>
-      <p class="guestlist-name">Emma Hurley</p>
-      <p class="guestlist-name">Katherine Kaiser</p>
-      <p class="guestlist-name">Luke Kirkham</p>
-      <p class="guestlist-name">Jason Klumpp</p>
-      <p class="guestlist-name">Leslie Kurt</p>
-      <p class="guestlist-name">Brielle Kurt Preve</p>
-      <p class="guestlist-name">Rachel Lang</p>
-      <p class="guestlist-name">Joanna Langner</p>
-      <p class="guestlist-name">Natalie Magnuson</p>
-      <p class="guestlist-name">Ashley Mayhew</p>
-      <p class="guestlist-name">Audrey Ng</p>
-      <p class="guestlist-name">Gabe Ng</p>
-      <p class="guestlist-name">Kevin Nguyen</p>
-      <p class="guestlist-name">Sohee Park</p>
-      <p class="guestlist-name">Anthony Powell</p>
-      <p class="guestlist-name">Cindy Powell</p>
-      <p class="guestlist-name">Julia Powell</p>
-      <p class="guestlist-name">Nancy Powell</p>
-      <p class="guestlist-name">Tim Powell</p>
-      <p class="guestlist-name">Alex Preve</p>
-      <p class="guestlist-name">Luis Ramirez</p>
-      <p class="guestlist-name">Nicholas Romano</p>
-    </div>
-    <div class="guestlist-col">
-      <p class="guestlist-name">Anna Schieber</p>
-      <p class="guestlist-name">Michaella Sena-Helmericks</p>
-      <p class="guestlist-name">Jenna Shapiro</p>
-      <p class="guestlist-name">Margaret Shen</p>
-      <p class="guestlist-name">Midori Shiraishi</p>
-      <p class="guestlist-name">Andrew Sierra</p>
-      <p class="guestlist-name">Kathleen Sierra</p>
-      <p class="guestlist-name">Matthew Sierra</p>
-      <p class="guestlist-name">Robbe Simon</p>
-      <p class="guestlist-name">Alexia Smith</p>
-      <p class="guestlist-name">Ben Souva</p>
-      <p class="guestlist-name">Lucas Spain</p>
-      <p class="guestlist-name">Lili Tian</p>
-      <p class="guestlist-name">Tom Tieu</p>
-      <p class="guestlist-name">Jordan Todd</p>
-      <p class="guestlist-name">Andy Twilling</p>
-      <p class="guestlist-name">Jack Twilling</p>
-      <p class="guestlist-name">Jessica Wallach</p>
-      <p class="guestlist-name">Jordan Wallach</p>
-      <p class="guestlist-name">Anna Wang</p>
-      <p class="guestlist-name">Arden Wang Badhwar</p>
-      <p class="guestlist-name">Kerry Wang-Badhwar</p>
-      <p class="guestlist-name">Emily Wu</p>
-      <p class="guestlist-name">Courtney Yang</p>
-      <p class="guestlist-name">Peilin Zhang</p>
-    </div>
+    <p class="guestlist-name">Viraat Badhwar</p>
+    <p class="guestlist-name">Kevin Bass</p>
+    <p class="guestlist-name">Rajaie Batniji</p>
+    <p class="guestlist-name">Jeremy Belshaw</p>
+    <p class="guestlist-name">Nicki Belshaw</p>
+    <p class="guestlist-name">Fallon Boles</p>
+    <p class="guestlist-name">Hala Borno</p>
+    <p class="guestlist-name">Connor Brown</p>
+    <p class="guestlist-name">Jamie Coates</p>
+    <p class="guestlist-name">Alex Corry</p>
+    <p class="guestlist-name">Neil Dahlke</p>
+    <p class="guestlist-name">Christine Dawson</p>
+    <p class="guestlist-name">Conrad Dawson</p>
+    <p class="guestlist-name">Mitchell Dawson</p>
+    <p class="guestlist-name">David Deng</p>
+    <p class="guestlist-name">Gia Deng</p>
+    <p class="guestlist-name">Yana Deng</p>
+    <p class="guestlist-name">Zoe Deng</p>
+    <p class="guestlist-name">Peter Dolan</p>
+    <p class="guestlist-name">Cameron Easley</p>
+    <p class="guestlist-name">Jacques Esterhuizen</p>
+    <p class="guestlist-name">Ornella Esterhuizen</p>
+    <p class="guestlist-name">Jay Evans</p>
+    <p class="guestlist-name">Schaefer Felix</p>
+    <p class="guestlist-name">Lucie Fleming</p>
+    <p class="guestlist-name">Carlos Girod</p>
+    <p class="guestlist-name">Esteban Hannibal</p>
+    <p class="guestlist-name">Ryan Helmericks</p>
+    <p class="guestlist-name">Danuta Hinc-Powell</p>
+    <p class="guestlist-name">Jackie Huddle</p>
+    <p class="guestlist-name">Jonathan Hui</p>
+    <p class="guestlist-name">Patricia Hui</p>
+    <p class="guestlist-name">Emma Hurley</p>
+    <p class="guestlist-name">Katherine Kaiser</p>
+    <p class="guestlist-name">Luke Kirkham</p>
+    <p class="guestlist-name">Jason Klumpp</p>
+    <p class="guestlist-name">Leslie Kurt</p>
+    <p class="guestlist-name">Rachel Lang</p>
+    <p class="guestlist-name">Joanna Langner</p>
+    <p class="guestlist-name">Natalie Magnuson</p>
+    <p class="guestlist-name">Ashley Mayhew</p>
+    <p class="guestlist-name">Audrey Ng</p>
+    <p class="guestlist-name">Gabe Ng</p>
+    <p class="guestlist-name">Kevin Nguyen</p>
+    <p class="guestlist-name">Sohee Park</p>
+    <p class="guestlist-name">Anthony Powell</p>
+    <p class="guestlist-name">Cindy Powell</p>
+    <p class="guestlist-name">Julia Powell</p>
+    <p class="guestlist-name">Nancy Powell</p>
+    <p class="guestlist-name">Tim Powell</p>
+    <p class="guestlist-name">Alex Preve</p>
+    <p class="guestlist-name">Luis Ramirez</p>
+    <p class="guestlist-name">Nicholas Romano</p>
+    <p class="guestlist-name">Anna Schieber</p>
+    <p class="guestlist-name">Michaella Sena-Helmericks</p>
+    <p class="guestlist-name">Jenna Shapiro</p>
+    <p class="guestlist-name">Margaret Shen</p>
+    <p class="guestlist-name">Midori Shiraishi</p>
+    <p class="guestlist-name">Andrew Sierra</p>
+    <p class="guestlist-name">Kathleen Sierra</p>
+    <p class="guestlist-name">Robbe Simon</p>
+    <p class="guestlist-name">Alexia Smith</p>
+    <p class="guestlist-name">Ben Souva</p>
+    <p class="guestlist-name">Lucas Spain</p>
+    <p class="guestlist-name">Lili Tian</p>
+    <p class="guestlist-name">Tom Tieu</p>
+    <p class="guestlist-name">Jordan Todd</p>
+    <p class="guestlist-name">Andy Twilling</p>
+    <p class="guestlist-name">Jack Twilling</p>
+    <p class="guestlist-name">Jessica Wallach</p>
+    <p class="guestlist-name">Jordan Wallach</p>
+    <p class="guestlist-name">Anna Wang</p>
+    <p class="guestlist-name">Arden Wang Badhwar</p>
+    <p class="guestlist-name">Kerry Wang-Badhwar</p>
+    <p class="guestlist-name">Emily Wu</p>
+    <p class="guestlist-name">Courtney Yang</p>
+    <p class="guestlist-name">Peilin Zhang</p>
   </div>
 </section>
 
